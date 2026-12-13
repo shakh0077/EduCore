@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalit • Shaxsiy kabinet</title>
+<link rel="stylesheet" href="{% static 'users/style.css' %}">
+<script defer src="{% static 'users/app.js' %}"></script>
+</head>
+<body>
+<main>
+<aside>
+<strong><span>✳</span> Kalit</strong>
+<svg viewBox="0 0 360 290" aria-hidden="true" fill="none">
+<defs>
+<linearGradient id="mint" x2="1" y2="1"><stop stop-color="#bcffe8"/><stop offset="1" stop-color="#23b59e"/></linearGradient>
+</defs>
+<g stroke="#78fadd" stroke-opacity=".25">
+<circle cx="180" cy="145" r="138" stroke-dasharray="3 7"/>
+<circle cx="180" cy="145" r="109"/>
+<ellipse cx="180" cy="145" rx="177" ry="62" transform="rotate(-25 180 145)"/>
+</g>
+<g fill="#83ffdd"><circle cx="71" cy="145" r="5"/><circle cx="275" cy="45" r="4"/><circle cx="252" cy="227" r="6"/></g>
+<path fill="url(#mint)" d="M180 51 Q215 76 256 82 V135 Q256 196 180 237 Q104 196 104 135 V82 Q145 76 180 51"/>
+<path stroke="#14796e" d="M180 65 Q215 88 245 91 V135 Q245 189 180 224 Q115 189 115 135 V91 Q145 88 180 65Z"/>
+<path fill="#093e40" d="M170 149a21 21 0 1 1 20 0l5 30h-30Z"/>
+</svg>
+<div><h2>Hisobingiz himoyada</h2><p>Hisob ochish uchun o‘qituvchingizdan sinf taklif kodini oling.</p></div>
+</aside>
+<section>
+<div id="loading" role="status">Hisob tekshirilmoqda…</div>
+<form hidden>
+{% csrf_token %}
+<h1>Kirish</h1>
+<p id="intro">Shaxsiy kabinetingizga xush kelibsiz!</p>
+<label>Foydalanuvchi nomi<input name="username" required maxlength="150" autocomplete="username" placeholder="masalan, azizbek"></label>
+<label hidden>Sinf taklif kodi<input name="invite_code" maxlength="12" autocomplete="off" placeholder="O‘qituvchi bergan kod" disabled></label>
+<label hidden>Elektron pochta (ixtiyoriy)<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="ism@example.com" disabled></label>
+<label>Parol</label>
+<div class="password"><input aria-label="Parol" type="password" name="password" autocomplete="current-password" required maxlength="256" placeholder="Parolingizni kiriting"><button type="button" id="show">Ko‘rsatish</button></div>
+<small hidden>Kamida 8 ta belgi kiriting. Faqat raqamlardan iborat yoki juda oddiy parol tanlamang.</small>
+<button class="primary">Kirish →</button>
+<footer><span>Hisobingiz yo‘qmi?</span> <button type="button" id="switch">Ro‘yxatdan o‘tish</button></footer>
+</form>
+<article hidden>
+<b>● &nbsp; Faol sessiya</b>
+<h1>Shaxsiy kabinet</h1>
+<p>Foydalanuvchi nomi</p><strong id="name"></strong>
+<p>Sinf</p><strong id="classroom"></strong>
+<p>Elektron pochta</p><strong id="mail"></strong>
+<button class="primary" id="logout">Hisobdan chiqish</button>
+</article>
+<p role="alert"></p>
+</section>
+</main>
+</body>
+</html>

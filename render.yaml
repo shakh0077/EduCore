@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: kalit-sinf
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: INITIAL_ADMIN_PASSWORD
+        generateValue: true

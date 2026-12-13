@@ -1,0 +1,29 @@
+﻿*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#edf4f3;color:#102e33;font:16px/1.5 "Segoe UI",sans-serif;padding:24px}
+main{display:grid;grid-template-columns:44% 56%;width:min(930px,100%);background:white;border-radius:26px;overflow:hidden;box-shadow:0 25px 75px #103a391c}
+aside{background:radial-gradient(ellipse at center,#126159,#082d32 72%);color:white;padding:38px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+aside strong{font-size:25px;display:flex;align-items:center;gap:9px}
+aside span{color:#75edcb;font-size:34px}
+aside p{color:#b5d7d3;margin:6px 0}
+h2,h1{margin:0;letter-spacing:-.04em}
+h1{font-size:32px}
+section{align-self:center;padding:48px 14%;overflow-wrap:anywhere}
+p,footer,small{color:#586e74}
+#intro{margin:4px 0 30px}
+label{font-size:14px;font-weight:600}
+label:not([hidden]),small:not([hidden]){display:block;margin-top:16px}
+input{font:inherit;font-size:16px;font-weight:400;width:100%;border:1px solid #cddcdb;border-radius:10px;padding:13px;margin-top:6px;color:inherit}
+:focus-visible{outline:3px solid #4ad2b5;outline-offset:2px}
+.password{position:relative}
+.password input{padding-right:96px}
+button{font:inherit;font-weight:600;cursor:pointer;background:none;color:#007464;border:none;padding:0}
+#show{position:absolute;right:14px;top:21px;font-size:14px}
+.primary{width:100%;background:#007867;color:white;border-radius:10px;padding:14px;margin-top:28px}
+.primary:hover{background:#005f52}
+button:disabled{opacity:.6;cursor:wait}
+footer{text-align:center;font-size:14px;margin-top:22px}
+[role=alert]{color:#ad3030;font-size:14px}
+[role=alert]:empty{display:none}
+article p{margin-bottom:0}
+article b{display:inline-block;color:#006a55;background:#ddfaf0;padding:6px 12px;border-radius:24px;font-size:13px;margin-bottom:18px}
+@media(max-width:740px){body{padding:14px}main{grid-template-columns:100%;max-width:480px}aside{padding:12px 26px}aside svg,aside div{display:none}section{padding:32px 7%}h1{font-size:27px}}

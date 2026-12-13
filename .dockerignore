@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!manage.py
+!config/
+!config/**
+!users/
+!users/**
+**/__pycache__
