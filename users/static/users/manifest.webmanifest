@@ -1,0 +1,5 @@
+{
+ "id":"/","name":"EduCore — Ta’lim platformasi","short_name":"EduCore","lang":"uz",
+ "start_url":"/","scope":"/","display":"standalone","theme_color":"#4F46E5","background_color":"#F5F7FB",
+ "icons":[{"src":"icon-192.png","type":"image/png","sizes":"192x192"},{"src":"icon-512.png","type":"image/png","sizes":"512x512"}]
+}

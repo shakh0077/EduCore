@@ -1,0 +1,559 @@
+.timetable {
+  min-width: 0;
+  display: grid;
+  gap: 19px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ttActions,
+.ttButtons,
+.ttFilters,
+.ttDates,
+.classChoices,
+.ttStats article,
+.ttBars {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ttActions {
+  justify-content: space-between;
+}
+.ttActions h2 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.ttButtons button,
+.ttFilters button,
+.ttDates button,
+.timetable select,
+.ttDates input {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  min-height: 40px;
+  width: auto;
+  margin: 0;
+}
+.ttFilters select {
+  max-width: 220px;
+}
+.classChoices {
+  gap: 6px;
+}
+.timetable button:hover {
+  filter: brightness(0.96);
+  text-decoration: none;
+  box-shadow: 0 3px 10px #17285919;
+}
+.ttButtons .ttAdd,
+.ttFilters button[aria-pressed="true"] {
+  background: #162e58;
+  color: white;
+  border-color: #162e58;
+}
+.ttStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.ttStats article {
+  padding: 14px 17px;
+  min-height: 106px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 12px #20305e07;
+  gap: 13px;
+  overflow-wrap: anywhere;
+}
+.ttStats article > svg {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #e2eeff;
+  color: #2d59aa;
+  padding: 9px;
+  flex: none;
+}
+.ttStats article:nth-child(2) > svg {
+  background: #fff2cc;
+  color: #ae6b03;
+}
+.ttStats strong {
+  display: block;
+  font-size: 20px;
+  margin-top: 4px;
+}
+.ttStats .loadCard {
+  background: linear-gradient(125deg, #bb2946, #ed4f51);
+  color: #fff;
+  border: 0;
+}
+.loadCard small,
+.loadCard > svg {
+  color: #fff !important;
+}
+.loadCard > svg {
+  background: #ffffff24 !important;
+}
+.ttStats article:last-child > div {
+  width: 100%;
+}
+.ttBars {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3px;
+}
+.ttBars button {
+  display: grid;
+  justify-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  gap: 2px;
+}
+.ttBars i {
+  width: 16px;
+  background: #607fea;
+  border-radius: 4px;
+}
+.ttBoard.panel {
+  padding: 16px;
+}
+.ttDates {
+  margin: 0 0 14px;
+}
+.ttDates select {
+  margin-left: auto;
+}
+.ttScroll {
+  width: 100%;
+  overflow: auto;
+  max-height: 76vh;
+  border-radius: 12px;
+}
+.ttCapture {
+  min-width: 100%;
+  width: max-content;
+}
+.ttCapture h3 {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 6px 4px 12px;
+}
+.ttGrid {
+  border-collapse: separate;
+  border-spacing: 5px;
+  min-width: 100%;
+  width: auto;
+  font-size: 13px;
+  white-space: normal;
+}
+.ttGrid th,
+.ttGrid td {
+  border: 0;
+  border-radius: 10px;
+  min-width: 97px;
+  max-width: 150px;
+  text-align: center;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.ttGrid th {
+  background: #142a52;
+  color: white;
+  padding: 12px 5px;
+  line-height: 1.35;
+  font-size: 12px;
+  position: sticky;
+  z-index: 1;
+}
+.ttGrid thead th {
+  top: 0;
+  white-space: nowrap;
+}
+.ttGrid th:first-child {
+  left: 0;
+  min-width: 103px;
+}
+.ttGrid thead th:first-child {
+  z-index: 2;
+}
+.ttGrid th span,
+.ttGrid th small {
+  color: #becfee;
+}
+.ttGrid th small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.ttGrid th.isToday {
+  background: #345cc3;
+}
+.ttGrid td {
+  background: #f3f6fb;
+  vertical-align: middle;
+  height: 84px;
+}
+.dark .ttGrid td {
+  background: #111e31;
+}
+.ttGrid button {
+  margin: 0;
+  width: 100%;
+  font-size: 13px;
+  color: inherit;
+}
+.ttGrid .ttLesson {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 5px;
+  border-radius: 10px;
+  line-height: 1.32;
+  min-height: 84px;
+  max-width: 165px;
+}
+.ttLesson + .ttLesson {
+  margin-top: 4px;
+}
+.ttLesson strong {
+  font-size: 16px;
+}
+.ttLesson span {
+  font-size: 13px;
+}
+.ttLesson small {
+  font-weight: 500;
+  font-size: 11px;
+  color: inherit;
+}
+.ttLesson > * {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.ttEmpty,
+.free {
+  opacity: 0.4;
+}
+.ttGrid .ttEmpty {
+  min-height: 80px;
+  font-size: 21px;
+  color: #7083a0;
+}
+.ttGrid .ttEmpty:hover {
+  background: #dfedff;
+  border-radius: 10px;
+  opacity: 1;
+}
+.danger {
+  color: #dc3448;
+}
+.ttCopy {
+  position: absolute;
+  top: 0;
+  left: -100000px;
+  background: white;
+  color: #102040;
+  padding: 16px;
+}
+.ttCopy h3 {
+  color: #142a52;
+  font-size: 17px;
+}
+.ttCopy .ttGrid th {
+  position: static;
+}
+.ttCopy .ttGrid td {
+  background: #f3f6fb;
+}
+.ttCopy .ttEmpty,
+.ttCopy .free {
+  visibility: hidden;
+}
+.ttCopy .ttGrid button {
+  box-shadow: none;
+  filter: none;
+  transition: none;
+}
+@media (max-width: 1250px) {
+  .ttStats article {
+    padding: 12px;
+    gap: 9px;
+  }
+  .ttStats strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 1100px) {
+  .ttStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .ttStats {
+    gap: 9px;
+  }
+  .ttStats article > svg {
+    display: none;
+  }
+  .ttBoard.panel {
+    padding: 8px;
+  }
+  .ttDates select {
+    margin-left: 0;
+  }
+  .ttDates,
+  .ttFilters,
+  .ttButtons {
+    gap: 6px;
+  }
+  .ttDates button,
+  .ttFilters button,
+  .ttButtons button,
+  .ttDates input,
+  .timetable select {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .ttGrid th:first-child {
+    min-width: 82px;
+  }
+  .ttGrid th {
+    font-size: 11px;
+  }
+  .ttBars i {
+    width: 11px;
+  }
+  .ttStats strong {
+    font-size: 15px;
+  }
+  .ttStats small {
+    font-size: 12px;
+  }
+  .ttActions h2 {
+    font-size: 21px;
+  }
+  .ttFilters select {
+    max-width: 100%;
+  }
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  body:has(.timetable) {
+    background: white;
+    color: #122442;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .shell:has(.timetable)
+    :is(
+      .sidebar,
+      .top,
+      .ttActions,
+      .ttFilters,
+      .ttStats,
+      .ttDates,
+      .ttEmpty,
+      .free,
+      .shade,
+      .toast
+    ) {
+    display: none !important;
+  }
+  .shell:has(.timetable)
+    :is(.workspace, .content, .timetable, .ttBoard, .ttScroll, .ttCapture) {
+    margin: 0;
+    padding: 0;
+    display: block;
+    overflow: visible;
+    max-height: none;
+    border: 0;
+    background: white;
+    width: 100%;
+  }
+  .ttCapture h3 {
+    color: #10264e;
+  }
+  .ttGrid {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 2px;
+  }
+  .ttGrid th,
+  .ttGrid td,
+  .ttGrid th:first-child {
+    min-width: 0;
+    max-width: none;
+    position: static;
+    font-size: 8pt;
+    white-space: normal;
+    padding: 3px;
+  }
+  .ttGrid td {
+    height: 47px;
+  }
+  .ttGrid .ttLesson {
+    min-height: 45px;
+    padding: 4px 0;
+  }
+  .ttLesson small,
+  .ttLesson span {
+    font-size: 7pt;
+  }
+  .ttLesson strong {
+    font-size: 10pt;
+  }
+  .ttGrid tr {
+    break-inside: avoid;
+  }
+}
+@media screen and (min-width: 1200px),
+  screen and (min-width: 840px) and (max-width: 850px) {
+  .ttScroll .standardHours {
+    min-width: 800px;
+    width: 100%;
+  }
+  .standardHours .ttGrid {
+    table-layout: fixed;
+    width: 100%;
+    border-spacing: 4px;
+  }
+  .standardHours .ttGrid th,
+  .standardHours .ttGrid td {
+    min-width: 0;
+    max-width: none;
+    padding-inline: 0;
+  }
+  .standardHours .ttGrid th:first-child {
+    width: 90px;
+  }
+  .standardHours .ttGrid th span {
+    display: block;
+  }
+  .standardHours .ttGrid button {
+    max-width: none;
+    padding-inline: 2px;
+  }
+  .standardHours .ttGrid small {
+    font-size: 10px;
+  }
+}
+.ttCopy .ttGrid th:first-child {
+  width: 110px;
+}
+.ttScroll {
+  scrollbar-color: #8a9aba transparent;
+}
+.ttScroll .ttGrid th:first-child {
+  box-shadow: 3px 0 0 var(--card);
+}
+@media print {
+  .ttBoard > .panel {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .ttBoard .ttDates > button:first-child {
+    order: 1;
+  }
+}
+.weekOverview {
+  display: grid;
+  grid-template-columns: 1fr 1fr 140px;
+  gap: 12px;
+  margin: 5px 5px 14px;
+  color: #16284b;
+  text-align: left;
+}
+.weekOverview > div {
+  padding: 11px 14px;
+  background: white;
+  border: 1px solid #e0e5ed;
+  box-shadow: 0 2px 9px #12254809;
+  border-radius: 11px;
+}
+.weekOverview small {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #63708a;
+  margin-bottom: 5px;
+}
+.weekOverview > div:last-child {
+  background: #c80d37;
+  color: white;
+  text-align: center;
+  border: 0;
+  display: grid;
+  align-content: center;
+}
+.weekOverview > div:last-child small {
+  color: #fff;
+  margin: 0;
+}
+.weekOverview strong {
+  font-size: 30px;
+  line-height: 1.1;
+}
+.weekOverview > div:last-child b {
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.weekTags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.weekTags span {
+  display: inline-block;
+  background: #192b55;
+  color: white;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.weekTags em {
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 400;
+  color: #e6edff;
+}
+.ttScroll .ttEmpty {
+  opacity: 0;
+}
+.ttScroll .ttEmpty:focus,
+.ttScroll .ttEmpty:hover {
+  opacity: 1;
+}
+.ttGrid .ttLesson {
+  box-shadow: inset 0 0 0 1px #18345913;
+}
+.ttCapture {
+  width: 100%;
+  min-width: 1060px;
+}
+@media print {
+  .ttCapture {
+    min-width: 0;
+  }
+  .weekOverview {
+    grid-template-columns: 1fr 1fr 115px;
+  }
+}

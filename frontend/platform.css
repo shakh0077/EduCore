@@ -1,0 +1,57 @@
+@font-face{font-family:Inter;src:url('/static/users/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body{font-family:Inter,"Segoe UI",sans-serif}
+:root{--base:#f5f7fb;--accent:#4f46e5;--soft:#eef2ff}
+.dark{--base:#0b1120;--card:#111827;--accent:#bbbaff;--soft:#252654}
+*:focus-visible{outline:3px solid #818cf8;outline-offset:3px}
+.bottomNav,.mobileBrand{display:none}
+.loginTools{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.identity .count,.countBadge{color:white;background:#c32743;border-radius:25px;font-size:11px;min-width:18px;padding:1px 4px}
+.countBadge{position:absolute;right:-4px;top:-5px}
+.shell .brand i,.login .brand i{background:transparent}
+@media(max-width:850px){
+ .mobileBrand{display:block;width:32px;height:32px}
+ .bottomNav{display:flex;position:fixed;inset:auto 0 0 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card);z-index:10}
+ .bottomNav button{flex:1;min-height:50px;flex-direction:column;gap:4px;color:var(--muted);font-size:10px}
+ .bottomNav button[aria-current=page]{color:var(--accent);background:var(--soft);border-radius:12px}
+ .content,.study .content{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .top h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+ .top button,.toolbar button,.record footer button,.ttDates button,.ttFilters button,.ttButtons button,.dialog button,.sidebar nav button{min-width:44px;min-height:44px}
+ .top,.study .top{gap:1px}
+ .panel,.ttBoard,.tableWrap,.fields,.dialog,.top,.workspace,.login section,.login form{min-width:0}
+ .shade{padding:0}.dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:calc(14px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+ .dialog header{position:sticky;top:-16px;background:var(--card);z-index:3;padding:12px 0}
+ .shell.open .sidebar{width:100%;padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+ .shell.open .sidebar .toggle{right:12px;width:44px;height:44px;top:17px;justify-content:center}
+ .sidebar .out{min-height:44px}
+ .study .top .brand{display:none}
+ input,select,textarea{font-size:16px}
+}
+@media(max-width:420px){.ttStats .ttBars i{width:8px}.top h2{font-size:13px}.studySearch input{padding-left:6px}.login section{padding:18px}.ttStats article{padding:9px}}
+@media print{.bottomNav,.top,.sidebar,.toast{display:none!important}.workspace{margin:0}.tableWrap{overflow:visible}}
+
+.weekCard{background:var(--card);padding:16px;border:1px solid #8885;border-radius:16px;min-width:0}
+.dark .weekCard{background:#1b1b1b;color:#eee}
+.weekCard header,.chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.weekCard header svg{background:#4f46e5;color:white;border-radius:12px;padding:11px;width:42px;height:42px}
+.weekCard aside{margin-left:auto;text-align:center;background:#dc2626;color:white;padding:8px;border-radius:9px;font-size:11px}
+.weekCard aside strong{display:block;font-size:22px}
+.weekCard header small,.loadSummary strong{display:block}
+.loadSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.loadSummary div{padding:8px;border:1px solid #8886;border-radius:8px;font-size:12px;overflow-wrap:anywhere}
+.loadSummary strong{font-size:clamp(14px,1.4vw,19px)}
+.weekCard p,.chips button{font-size:13px}
+.chips{margin:12px 0;gap:5px}
+.chips button{border-radius:24px;padding:5px 12px;border:1px solid #8886;background:none;color:inherit}
+.chips button[aria-pressed=true]{background:#182442;color:white}
+.dark .chips button[aria-pressed=true]{background:#eee;color:#191919}
+.weekCard .weekOverview{display:none}
+.weekCard .ttCapture{background:transparent;padding:0}
+.weekCard .ttGrid th{background:#15213c;color:white}
+.weekCard .ttGrid th span{display:block}
+.dark .weekCard .ttGrid td,.dark .weekCard .ttEmpty{background:black}
+.weekCard .ttGrid .ttEmpty:not(:hover):not(:focus),.weekCard .ttGrid .free{color:transparent}
+.mobileList section{padding:8px 0}
+.mobileList button{margin:5px 0;display:block;width:100%;text-align:left;padding:12px;background:var(--base);color:inherit}
+@media screen{.weekCard .listOnly{display:none}}
+@media print{.mobileList,.chips,.weekCard header,.loadSummary,.weekCard p{display:none}}

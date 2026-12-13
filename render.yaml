@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kalit-sinf
+    name: educore-sinf
     runtime: docker
     plan: free
     region: frankfurt

@@ -5,3 +5,10 @@ __pycache__/
 .env
 staticfiles/
 *.zip
+node_modules/
+backups/
+*.local
+test-results/
+playwright-report/
+.ruff_cache/
+*.dump

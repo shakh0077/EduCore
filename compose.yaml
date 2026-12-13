@@ -19,8 +19,23 @@ services:
         condition: service_healthy
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?}
+      SMS_OWNER: ${SMS_OWNER:-edu_admin}
       DJANGO_ALLOWED_HOSTS: ${DOMAIN:?}
       DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@db/kalit
+  reminders:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "manage.py", "lesson_sms", "--watch"]
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?}
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:?}@db/kalit
+      SMS_OWNER: ${SMS_OWNER:-edu_admin}
+      ESKIZ_EMAIL: ${ESKIZ_EMAIL:-}
+      ESKIZ_PASSWORD: ${ESKIZ_PASSWORD:-}
+      ESKIZ_FROM: ${ESKIZ_FROM:-}
   proxy:
     image: caddy:2
     restart: unless-stopped

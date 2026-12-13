@@ -1,45 +1,131 @@
+import secrets
+
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from rest_framework import serializers
+from rest_framework import serializers as s
+
+from . import models as m
+from .assets import upload
+from .permissions import role
 
 
-from .models import Classroom, Enrollment
+def check_password(value, user):
+    try:
+        validate_password(value, user)
+    except ValidationError:
+        raise s.ValidationError(
+            "Kamida 8 belgidan iborat, login va shaxsiy ma’lumotlardan farqli murakkab parol tanlang."
+        )
 
 
-class RegisterSerializer(serializers.ModelSerializer):
-    invite_code = serializers.CharField(write_only=True, max_length=12)
-    classroom = serializers.CharField(source='enrollment.classroom.name', read_only=True, default=None)
-    password = serializers.CharField(write_only=True, trim_whitespace=False, max_length=256)
+class Person(s.ModelSerializer):
+    role = s.SerializerMethodField()
+    temporary = s.BooleanField(source="profile.temporary", read_only=True)
+    archived = s.BooleanField(source="profile.archived", read_only=True)
+    phone = s.CharField(
+        source="profile.phone", max_length=30, required=False, allow_blank=True
+    )
+    admitted = s.DateField(source="profile.admitted", required=False)
+    last_seen = s.DateTimeField(source="profile.last_seen", read_only=True)
+    can_add = s.BooleanField(source="profile.can_add", required=False)
+    can_group = s.BooleanField(source="profile.can_group", required=False)
+    avatar = s.IntegerField(source="profile.avatar_id", read_only=True, allow_null=True)
+    photo = s.FileField(write_only=True, required=False)
+    password = s.CharField(
+        write_only=True, required=False, trim_whitespace=False, max_length=256
+    )
+    classrooms = s.PrimaryKeyRelatedField(
+        many=True, queryset=m.Classroom.objects.all(), required=False, write_only=True
+    )
+    groups = s.SerializerMethodField()
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password', 'invite_code', 'classroom']
-        extra_kwargs = {'email': {'required': False, 'allow_blank': True}}
+        fields = [
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "password",
+            "role",
+            "photo",
+            "phone",
+            "avatar",
+            "admitted",
+            "temporary",
+            "archived",
+            "last_login",
+            "last_seen",
+            "is_active",
+            "can_add",
+            "can_group",
+            "classrooms",
+            "groups",
+        ]
+        read_only_fields = ["is_active", "last_login"]
+        extra_kwargs = {"username": {"required": False}}
 
-    def to_internal_value(self, data):
-        if isinstance(data, dict):
-            code = str(data.get('invite_code', '')).strip().upper()
-            if len(code) != 12 or not Classroom.objects.filter(code=code, accepting=True).exists():
-                raise serializers.ValidationError({'invite_code': ['Taklif kodi yaroqsiz.']})
-        return super().to_internal_value(data)
+    def get_role(self, obj) -> str:
+        return role(obj)
 
-    def validate_username(self, value):
-        return User.normalize_username(value)
+    def get_groups(self, obj) -> list[int]:
+        rooms = obj.enrollment_set.all()
+        scope = self.context.get("scope")
+        if scope and not scope.admin:
+            rooms = rooms.filter(classroom__in=scope.groups)
+        return list(rooms.values_list("classroom_id", flat=True))
 
-    def validate(self, attrs):
-        user = User(username=attrs['username'], email=attrs.get('email', ''))
-        try:
-            validate_password(attrs['password'], user)
-        except ValidationError as error:
-            raise serializers.ValidationError({'password': error.messages})
-        return attrs
+    def validate(self, data):
+        if self.instance and "password" in data:
+            raise s.ValidationError("Parolni alohida almashtiring.")
+        if not self.instance and (
+            not data.get("first_name") or not data.get("last_name")
+        ):
+            raise s.ValidationError("Ism va familiya kerak.")
+        if (
+            not self.context.get("teacher")
+            and not self.instance
+            and not data.get("classrooms")
+        ):
+            raise s.ValidationError("Guruh tanlang.")
+        return data
 
-    def create(self, validated_data):
-        code = validated_data.pop('invite_code').upper()
-        classroom = Classroom.objects.select_for_update().filter(code=code, accepting=True).first()
-        if not classroom:
-            raise serializers.ValidationError({'invite_code': ['Taklif kodi yaroqsiz.']})
-        student = User.objects.create_user(**validated_data)
-        Enrollment.objects.create(student=student, classroom=classroom)
-        return student
+    def save_person(self, user, data):
+        profile, _ = m.Profile.objects.get_or_create(user=user)
+        for key, value in data.pop("profile", {}).items():
+            setattr(profile, key, value)
+        if "photo" in data:
+            profile.avatar = upload(data.pop("photo"), "image")
+        for key, value in data.items():
+            setattr(user, key, value)
+        user.save()
+        profile.save()
+        return user
+
+    def create(self, data):
+        password = data.pop("password", None) or secrets.token_urlsafe(12)
+        user = User(username=data.pop("username", None) or "edu" + secrets.token_hex(4))
+        user.first_name, user.last_name = data["first_name"], data["last_name"]
+        check_password(password, user)
+        user.set_password(password)
+        user.save()
+        m.Profile.objects.create(
+            user=user, teacher=self.context.get("teacher", False), temporary=True
+        )
+        self.generated = password
+        return self.update(user, data)
+
+    def update(self, instance, data):
+        if "classrooms" in data:
+            rooms = data.pop("classrooms")
+            instance.enrollment_set.all().delete()
+            for room in set(rooms):
+                m.Enrollment.objects.create(student=instance, classroom=room)
+        return self.save_person(instance, data)
+
+
+class ChangePassword(s.Serializer):
+    old_password = s.CharField(trim_whitespace=False)
+    new_password = s.CharField(max_length=256, trim_whitespace=False)
